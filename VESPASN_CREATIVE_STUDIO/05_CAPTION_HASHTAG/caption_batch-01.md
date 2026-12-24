@@ -31,7 +31,7 @@ Rute pertama kamu tahun ini ke mana?
 ## feed_perkenalan-komunitas
 Senin sampai Jumat melayani masyarakat. Akhir pekan, kunci Vespa yang bicara.
 
-VespASN Kalimantan Timur adalah tempat berkumpul ASN lintas instansi yang mencintai Vespa. Kami memegang tiga hal: integritas, solidaritas, dan harmoni di jalan.
+VespASN Kalimantan Timur adalah tempat berkumpul ASN lintas instansi yang mencintai Vespa. Tiga nilai yang kami pegang: persaudaraan, pengabdian, dan kebersamaan.
 
 ASN Kaltim dan punya Vespa? Daftar di vespasnindonesia.com atau kirim DM ke @vespaasn_kaltim.
 
