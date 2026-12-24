@@ -47,4 +47,6 @@ export default [
  {id:'reels-08-kepala-dinas',mode:'A',format:'reels',layout:'bingkai',nada:'navy',label:'Kepala Dinas',judul:'[Topik pernyataan]',gambar:'sosok'},
  {id:'reels-09-drainase',mode:'B',format:'reels',layout:'bingkai',label:'Drainase',judul:'Ke mana air hujan *mengalir?*',gambar:'drainase'},
  {id:'reels-10-sumber-daya-air',mode:'B',format:'reels',layout:'bingkai',nada:'navy',label:'Sumber Daya Air',judul:'Cara bendali *bekerja*',gambar:'sda'},
+ {id:'feed-21-natal-2026',mode:'B',format:'feed',layout:'natal',pembuka:'Selamat Hari Raya',judul:'Natal',sub:'Semoga damai dan sukacita Natal menyertai kita semua.',tanggal:'25 Desember 2026'},
+ {id:'story-11-natal-2026',mode:'B',format:'story',layout:'natal',pembuka:'Selamat Hari Raya',judul:'Natal',sub:'Semoga damai dan sukacita Natal menyertai kita semua.',tanggal:'25 Desember 2026'},
 ];

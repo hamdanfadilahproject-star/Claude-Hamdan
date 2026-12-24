@@ -26,6 +26,7 @@ Semua ada di `desain-ig-dpu/`. Kerjakan hanya saat diminta; jangan riset atau me
 | feed | minimal | pengumuman (`data`: pasangan label–isi) |
 | feed | tebal | satu pernyataan kampanye atau edukasi |
 | feed | grafik, capaian, langkah, penampang | data, angka, tahapan, penjelasan saluran |
+| feed, story | natal | ucapan Natal: pohon dari jalan berkelok (`sistem/natal.mjs`) |
 | feed | ucapan | hari besar (`ornamen`: bintang, bulan, atau kosong) |
 | story | foto, penuh, daftar, tebal, polling, bandingkan, progres, ucapan, repost | |
 | reels | sinema (foto tegak), bingkai (foto mendatar), blok (ilustrasi) | |
