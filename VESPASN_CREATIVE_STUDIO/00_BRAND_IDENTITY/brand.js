@@ -54,3 +54,35 @@ function headlight(x, y, r, on) {
 document.querySelectorAll && addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-speedo]').forEach(e => e.innerHTML = speedometer(...e.dataset.speedo.split(',')));
 });
+
+// Vespa tampak depan. hiasan = SVG yang digantung di legshield (pusat 450,545).
+function vespaDepan(hiasan = '') {
+  const both = s => s + `<g transform="matrix(-1 0 0 1 900 0)">${s}</g>`;
+  return `<svg viewBox="0 0 900 1000" width="100%" height="100%" style="overflow:visible"><defs>
+  <radialGradient id="glow"><stop stop-color="#FFF3D6" stop-opacity=".85"/><stop offset=".35" stop-color="#FFE3A6" stop-opacity=".32"/><stop offset="1" stop-color="#FFE3A6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bodi" x1="0" x2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#FAF9EA"/><stop offset="1" stop-color="#D3DCE8"/></linearGradient></defs>
+  <ellipse cx="450" cy="972" rx="300" ry="20" fill="#04062E" opacity=".55"/>
+  ${both('<path d="M262 640C150 640 128 720 140 790C150 840 210 850 290 836Z" fill="#C3CFDF"/><path d="M318 205L215 92" stroke="#C3CFDF" stroke-width="11"/><circle cx="196" cy="72" r="56" fill="#C3CFDF"/><circle cx="196" cy="72" r="43" fill="#9FDEFF"/><rect x="118" y="196" width="112" height="44" rx="20" fill="#2D2D2D"/><path d="M150 262L262 250" stroke="#C3CFDF" stroke-width="12" stroke-linecap="round"/>')}
+  <rect x="398" y="780" width="104" height="194" rx="46" fill="#2D2D2D"/>
+  <path d="M424 870V950M450 870V962M476 870V950" stroke="#555" stroke-width="7"/>
+  <path d="M385 300C300 330 212 372 208 480C205 600 226 740 270 822C290 852 340 852 450 852S610 852 630 822C674 740 695 600 692 480C688 372 600 330 515 300Z" fill="url(#bodi)" stroke="#010181" stroke-width="9"/>
+  <path d="M388 330C318 356 238 392 235 484C232 600 252 728 290 804M512 330C582 356 662 392 665 484C668 600 648 728 610 804" fill="none" stroke="#C3CFDF" stroke-width="6"/>
+  <path d="M412 300H488L506 700H394Z" fill="#fff" stroke="#C3CFDF" stroke-width="6"/>
+  <path d="M346 850C340 740 390 694 450 694S560 740 554 850C554 872 530 880 450 880S346 872 346 850Z" fill="url(#bodi)" stroke="#010181" stroke-width="9"/>
+  <path d="M222 196C300 190 330 120 450 120S600 190 678 196V242C600 250 570 330 450 330S300 250 222 242Z" fill="url(#bodi)" stroke="#010181" stroke-width="9"/>
+  <circle cx="450" cy="222" r="330" fill="url(#glow)"/>
+  <circle cx="450" cy="222" r="96" fill="#fff" stroke="#010181" stroke-width="9"/><circle cx="450" cy="222" r="78" fill="#FFF3D6"/>
+  <path d="M402 164V280M426 152V292M450 148V296M474 152V292M498 164V280" stroke="#CC9E52" stroke-width="4"/><circle cx="450" cy="222" r="24" fill="#fff"/>
+  ${hiasan}</svg>`;
+}
+
+function karanganNatal() {
+  const cx = 450, cy = 545; let s = `<circle cx="${cx}" cy="${cy}" r="122" fill="none" stroke="#7A5A1E" stroke-width="26"/>`;
+  [[142, 1, '#A87C36'], [104, -1, '#A87C36'], [124, 1, '#CC9E52']].forEach(([r, d, c], k) => {
+    for (let i = 0; i < 26; i++) { const a = i * 360 / 26 + k * 5, [x, y] = P(cx, cy, r, a);
+      s += `<path d="M0 -34C15 -16 15 12 0 30C-15 12 -15 -16 0 -34Z" transform="translate(${x} ${y}) rotate(${a + (d > 0 ? 145 : 215)})" fill="${i % 3 === k ? '#E2BD7C' : c}"/>`; }
+  });
+  for (const a of [-90, -38, 14, 166, 218]) { const [x, y] = P(cx, cy, 124, a); s += `<circle cx="${x}" cy="${y}" r="17" fill="#FF3131"/><circle cx="${x - 5}" cy="${y - 6}" r="4.5" fill="#fff"/>`; }
+  const pita = '<path d="M450 668C410 612 344 620 346 664C348 712 414 712 450 676Z" fill="#FF3131"/><path d="M444 676L392 776L424 768L442 794L462 684Z" fill="#D81F1F"/>';
+  return s + pita + `<g transform="matrix(-1 0 0 1 900 0)">${pita}</g><circle cx="450" cy="674" r="22" fill="#FF3131" stroke="#D81F1F" stroke-width="4"/>`;
+}
