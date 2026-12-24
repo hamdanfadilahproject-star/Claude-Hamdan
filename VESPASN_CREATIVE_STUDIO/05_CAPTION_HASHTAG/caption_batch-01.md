@@ -33,7 +33,7 @@ Senin sampai Jumat melayani masyarakat. Akhir pekan, kunci Vespa yang bicara.
 
 VespASN Kalimantan Timur adalah tempat berkumpul ASN lintas instansi yang mencintai Vespa. Tiga nilai yang kami pegang: persaudaraan, pengabdian, dan kebersamaan.
 
-ASN Kaltim dan punya Vespa? Daftar di vespasnindonesia.com atau kirim DM ke @vespaasn_kaltim.
+ASN Kaltim dan punya Vespa? Daftar di vespasnindonesia.com atau kirim DM ke @vespasn_kaltim.
 
 #VespASNKaltim #VespASNIndonesia #ASNKaltim #VespaKaltim #KomunitasVespa #MengabdiUntukNegeri
 

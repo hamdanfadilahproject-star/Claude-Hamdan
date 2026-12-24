@@ -14,7 +14,7 @@ const src = ['01_INSTAGRAM_FEED/Single_Post', '01_INSTAGRAM_FEED/Carousel', '02_
     err.push(...await p.evaluate(story => {
       const e = [], t = document.body.innerText, W = innerWidth, H = innerHeight;
       if (!t.includes('vespasnindonesia.com')) e.push('website hilang');
-      if (!t.includes('@vespaasn_kaltim')) e.push('Instagram hilang');
+      if (!t.includes('@vespasn_kaltim')) e.push('Instagram hilang');
       const em = document.querySelector('[data-emblem]');
       if (!em) e.push('logo hilang'); else { const r = em.getBoundingClientRect(); if (!em.naturalWidth || Math.abs(r.width / r.height - em.naturalWidth / em.naturalHeight) > .01 || r.width < 120) e.push('logo rusak/kecil/gepeng'); }
       const w = document.createTreeWalker(document.body, 4); let n;

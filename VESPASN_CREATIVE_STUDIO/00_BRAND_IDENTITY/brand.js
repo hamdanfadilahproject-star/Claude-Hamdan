@@ -11,7 +11,7 @@ customElements.define('vesp-id', class extends HTMLElement {
     const ig = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></svg>';
     this.innerHTML =
       (this.hasAttribute('no-logo') ? '' : `<img class="em" data-emblem src="${EMBLEM}">`) +
-      `<div><div>vespasnindonesia.com</div><div class="ig">${ig}<span>@vespaasn_kaltim</span></div></div>` +
+      `<div><div>vespasnindonesia.com</div><div class="ig">${ig}<span>@vespasn_kaltim</span></div></div>` +
       (this.hasAttribute('nasional') ? `<img class="nas" src="${NASIONAL}">` : '');
   }
 });
