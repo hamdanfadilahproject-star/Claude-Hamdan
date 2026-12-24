@@ -1,0 +1,21 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>story_munas-h-30</title><link rel="stylesheet" href="../00_BRAND_IDENTITY/brand.css"><script src="../00_BRAND_IDENTITY/brand.js"></script>
+<style>
+body{background:var(--royal);color:#fff}
+.k{left:72px;top:270px;font-size:40px;font-weight:700;line-height:1.35}
+h1{left:52px;top:440px;font-size:480px;letter-spacing:-.035em}
+.arc{left:0;top:0}
+.t{left:72px;top:900px;font-size:88px}
+.i{left:72px;top:1090px;font-size:36px;line-height:1.45;font-weight:600}
+</style><body class="story">
+<svg class="abs arc" width="1080" height="1920" id="a"></svg>
+<div class="abs k">Menuju MUNAS dan<br>1st Anniversary VespASN Indonesia</div>
+<h1 class="abs"><span data-hari>H-30</span></h1>
+<div class="abs d t">23–24 Januari 2027</div>
+<div class="abs i">BKN Pusat, Jakarta Timur<br>ke Pusbang BKN Ciawi, Bogor</div>
+<vesp-id class="on-dark"></vesp-id>
+<script>
+// Ganti angka hari di sini; jarum ikut menyesuaikan (skala 30 hari).
+const H=30; document.querySelector('[data-hari]').textContent='H-'+H;
+let s='';for(let i=0;i<=30;i++){const a=90+i*6,on=i<=30-H;const[x1,y1]=P(1080,1480,430,a),[x2,y2]=P(1080,1480,i%5?385:350,a);s+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${on?'#FF3131':'#9FDEFF'}" stroke-width="${on?16:8}"/>`}
+document.getElementById('a').innerHTML='<circle cx="1080" cy="1480" r="460" fill="#010181"/>'+s;
+</script>

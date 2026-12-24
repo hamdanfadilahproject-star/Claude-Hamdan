@@ -1,0 +1,30 @@
+@font-face{font-family:"League Spartan";src:url(Font/LeagueSpartan.ttf);font-weight:100 900}
+@font-face{font-family:"Plus Jakarta Sans";src:url(Font/PlusJakartaSans.ttf);font-weight:200 800}
+@font-face{font-family:"Yellowtail";src:url(Font/Yellowtail-Regular.ttf)}
+:root{
+  --navy:#010181;      /* tulisan VESPASN di emblem */
+  --royal:#004AAD;     /* cincin luar emblem */
+  --sky:#9FDEFF;       /* cincin dalam, ujung terang */
+  --peri:#779CFF;      /* cincin dalam, ujung gelap */
+  --red:#FF3131;       /* blok Kalimantan Timur */
+  --gold:#CC9E52;      /* pita ESTD 2025 */
+  --paper:#F6F6F6;     /* dasar emblem */
+  --ink:#04062E;       /* navy digelapkan, untuk dasar foto malam */
+  --black:#2D2D2D;     /* kotak catur */
+  --display:"League Spartan",sans-serif; --body:"Plus Jakarta Sans",sans-serif; --script:"Yellowtail",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{position:relative;overflow:hidden;font-family:var(--body);color:var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.feed{width:1080px;height:1350px} body.story{width:1080px;height:1920px}
+.abs{position:absolute}
+h1,h2,.d{font-family:var(--display);font-weight:800;line-height:.88;letter-spacing:-.035em;text-wrap:balance}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0;line-height:1}
+.photo{position:absolute;background-size:cover}
+.checker{position:absolute;height:72px;background:conic-gradient(var(--ck,#2D2D2D) 25%,#0000 0 50%,var(--ck,#2D2D2D) 0 75%,#0000 0) 0 0/48px 48px}
+vesp-id{position:absolute;left:72px;right:72px;bottom:60px;display:flex;align-items:center;gap:24px;font:700 29px/1.3 var(--body);color:var(--navy)}
+vesp-id.on-dark{color:#fff}
+.story vesp-id{bottom:350px}
+vesp-id .em{width:136px;height:136px;display:block;flex:none}
+vesp-id .ig{display:flex;align-items:center;gap:10px}
+vesp-id .nas{margin-left:auto;width:240px;display:block}

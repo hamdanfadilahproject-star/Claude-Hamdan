@@ -1,0 +1,15 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>feed_quote-sejuta-saudara</title><link rel="stylesheet" href="../../00_BRAND_IDENTITY/brand.css"><script src="../../00_BRAND_IDENTITY/brand.js"></script>
+<style>
+body{background:var(--royal);color:#fff}
+svg.grid{left:0;top:0}
+h1{left:68px;top:818px;font-size:140px;line-height:1;white-space:nowrap}
+h1 em{font-style:normal;color:var(--sky)}
+</style><body class="feed">
+<svg class="abs grid" width="1080" height="760" id="g"></svg>
+<h1 class="abs">Satu Vespa,<br><em>sejuta saudara.</em></h1>
+<vesp-id class="on-dark"></vesp-id>
+<script>
+let s='';const lx=7,ly=3;
+for(let y=0;y<7;y++)for(let x=0;x<10;x++){const d=Math.hypot(x-lx,y-ly);s+=headlight(x*120,28+y*112,48,d===0?1:Math.max(0,.8-d*.17));}
+document.getElementById('g').innerHTML=s;
+</script>
