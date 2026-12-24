@@ -49,4 +49,6 @@ export default [
  {id:'reels-10-sumber-daya-air',mode:'B',format:'reels',layout:'bingkai',nada:'navy',label:'Sumber Daya Air',judul:'Cara bendali *bekerja*',gambar:'sda'},
  {id:'feed-21-natal-2026',mode:'B',format:'feed',layout:'natal',pembuka:'Selamat Hari Raya',judul:'Natal',sub:'Semoga damai dan sukacita Natal menyertai kita semua.',tanggal:'25 Desember 2026'},
  {id:'story-11-natal-2026',mode:'B',format:'story',layout:'natal',pembuka:'Selamat Hari Raya',judul:'Natal',sub:'Semoga damai dan sukacita Natal menyertai kita semua.',tanggal:'25 Desember 2026'},
+ {id:'feed-22-natal-2026-foto',mode:'B',format:'feed',layout:'ucapan-foto',gambar:{foto:'foto/natal-feed.jpg'},pembuka:'Selamat Hari Raya',judul:'Natal',sub:'Semoga damai dan sukacita Natal menyertai kita semua.',tanggal:'25 Desember 2026'},
+ {id:'story-12-natal-2026-foto',mode:'B',format:'story',layout:'ucapan-foto',gambar:{foto:'foto/natal-story.jpg'},pembuka:'Selamat Hari Raya',judul:'Natal',sub:'Semoga damai dan sukacita Natal menyertai kita semua.',tanggal:'25 Desember 2026'},
 ];

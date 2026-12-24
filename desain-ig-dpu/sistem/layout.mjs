@@ -80,6 +80,10 @@ const feed={
   return bg(F,n.latar)+Foto(0,380,1080,970,typeof d.gambar==='string'?{ilustrasi:d.gambar,y:.43}:d.gambar)+R(0,380,1080,970,n.latar,{o:.25})+Gradasi(0,378,1080,640,n.latar,1,0)+hias(d,900,560)+Kop(na)
    +Tumpuk(M,250,L,[T(d.pembuka,{s:44,w:500,c:n.judul,lh:1.25,mb:10}),J(d.judul,140,n.judul,{maks:310,lh:.98,ls:-.028,hl:n.aksen}),T(d.sub,{s:30,c:n.judul,lh:1.5,mt:28,lebar:700}),Ket(d,n,30)])
    +Kaki(F,{warna:na==='navy'?W.biru:W.navy})},
+ // K. Ucapan foto: gambar penuh, ruang teks di kiri atas (y 230–640)
+ 'ucapan-foto'(d){return Foto(0,0,1080,F,d.gambar)+Kop('navy')
+   +Tumpuk(M,232,600,[T(d.pembuka,{s:44,w:500,c:'#fff',lh:1.25}),J(d.judul,190,'#fff',{lh:1,ls:-.035})])
+   +Tumpuk(M,498,520,[T(d.sub,{s:28,w:500,c:'#fff',lh:1.45}),T(d.tanggal,{s:27,w:700,c:'#F2CF72',mt:14,lh:1.4})])+Kaki(F)},
  // J. Natal: ilustrasi khusus jalan berkelok sebagai pohon
  natal(d){return V(0,0,1080,F,natal(F,{cx:724,atas:420,dasar:1112,lebar:322,teks:[40,40,600,760]}),'ilustrasi-natal')+Kop('navy')
    +Tumpuk(M,246,560,[T(d.pembuka,{s:44,w:500,c:'#fff',lh:1.25}),J(d.judul,196,'#fff',{lh:1,ls:-.035})])
@@ -117,6 +121,9 @@ const story={
  ucapan(d){const na=d.nada||'navy',n=NADA[na];
   return bg(S,n.latar)+Foto(0,600,1080,970,typeof d.gambar==='string'?{ilustrasi:d.gambar,y:.43}:d.gambar)+R(0,600,1080,970,n.latar,{o:.25})+Gradasi(0,598,1080,640,n.latar,1,0)+hias(d,906,800)+kop(na)
    +Tumpuk(M,450,L,[T(d.pembuka,{s:50,w:500,c:n.judul,lh:1.25,mb:10}),J(d.judul,156,n.judul,{maks:480,lh:.98,ls:-.028,hl:n.aksen}),T(d.sub,{s:35,c:n.judul,lh:1.45,mt:28,lebar:700}),T(d.tanggal,{s:32,w:700,c:n.aksen,mt:24})])+kakiStory(na==='navy'?W.biru:W.navy)},
+ 'ucapan-foto'(d){return Foto(0,0,1080,S,d.gambar)+kop('navy')
+   +Tumpuk(M,440,L,[T(d.pembuka,{s:52,w:500,c:'#fff',lh:1.25}),J(d.judul,220,'#fff',{lh:1,ls:-.035})])
+   +Tumpuk(M,752,600,[T(d.sub,{s:33,w:500,c:'#fff',lh:1.45}),T(d.tanggal,{s:31,w:700,c:'#F2CF72',mt:16,lh:1.4})])+kakiStory()},
  natal(d){return V(0,0,1080,S,natal(S,{cx:724,atas:752,dasar:1352,lebar:326,teks:[40,230,640,1010]}),'ilustrasi-natal')+kop('navy')
    +Tumpuk(M,440,L,[T(d.pembuka,{s:52,w:500,c:'#fff',lh:1.25}),J(d.judul,226,'#fff',{lh:1,ls:-.035})])
    +Tumpuk(M,772,430,[T(d.sub,{s:34,c:'#E6EEF7',lh:1.45}),T(d.tanggal,{s:31,w:700,c:'#F2CF72',mt:24,lh:1.4})])+kakiStory(W.biru)},
