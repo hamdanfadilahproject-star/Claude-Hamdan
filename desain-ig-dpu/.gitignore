@@ -1,0 +1,5 @@
+node_modules/
+.tmp-*
+*@2x.png
+foto/*
+!foto/BACA.md
