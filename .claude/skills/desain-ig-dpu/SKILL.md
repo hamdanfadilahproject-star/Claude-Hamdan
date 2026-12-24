@@ -33,11 +33,13 @@ Semua ada di `desain-ig-dpu/`. Kerjakan hanya saat diminta; jangan riset atau me
 `nada`: terang, putih, navy, biru. Ilustrasi: jembatan, jalan, drainase, sda, gedung, kota, lapangan, rapat, bersih.
 
 ## Live Report Harian (Story 1080 × 1920)
-Pengguna mengirim foto lapangan dan nama lokasi. Tunggu perintah; lokasi tidak boleh ditebak, tanyakan bila belum ada.
+Pengguna mengirim foto lapangan. Tunggu perintah.
+**Lokasi:** jangan menebak, mengarang, atau membaca lokasi dari foto/metadata. Bila pengguna memberi nama lokasi, masukkan persis: ejaan, singkatan, dan huruf besar-kecil tidak diubah. Bila tidak diberi, biarkan kolom kosong (tanpa `--lokasi`) dan kirim juga versi PPTX agar bisa diketik sendiri.
 1. Lihat semua foto, pilih yang terbaik (paling banyak 4), olah dengan `olah-foto.py`.
-2. `node buat-live.mjs --lokasi "JALAN ..." --foto foto/a-olah.jpg foto/b-olah.jpg --fokus "50% 40%" "50% 60%"`. Foto pertama menjadi foto utama. Layout dipilih otomatis; ganti dengan `--layout`.
-3. Layout: `satu`, `dua-tegak`, `dua-mendatar`, `tiga` (sel sangat lebar 3,4:1, hanya untuk panorama), `utama` (1 besar + 2 kecil, pilihan umum untuk 3 foto), `empat`.
-4. Lihat PNG di `output/live-report/harian/`. Atur `--fokus` sampai objek pekerjaan tidak terpotong atau tertutup kop (y 246–484 pada `satu`) dan label lokasi (y 1376–1472). Lalu kirim.
+2. `node buat-live.mjs --lokasi "..." --foto foto/a-olah.jpg foto/b-olah.jpg --fokus "50% 40%" "50% 60%"`. Foto pertama menjadi foto utama. Layout dipilih otomatis; ganti dengan `--layout`.
+3. Layout: `satu`, `dua-tegak`, `dua-mendatar`, `tiga` (sel sangat lebar 3,5:1, hanya untuk panorama), `utama` (1 besar + 2 kecil, pilihan umum untuk 3 foto), `empat`.
+4. Lihat PNG di `output/live-report/harian/`. Atur `--fokus` sampai objek pekerjaan tidak terpotong; pada `satu`, kop menutup y 246–484. Lalu kirim.
+5. Versi editable: `node ekspor-pptx.mjs output/live-report/harian/<nama>.json`.
 Template kosong: `node buat-live.mjs`, lalu wajib `python3 sistem/cek-alpha.py`.
 
 ## Aturan yang tidak boleh dilanggar
