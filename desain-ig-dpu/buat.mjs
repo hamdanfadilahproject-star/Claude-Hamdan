@@ -3,7 +3,7 @@ import konten from './konten.mjs';import {render,UKURAN} from './sistem/layout.m
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';
 const {chromium}=createRequire('/')('playwright');
 const arg=process.argv.slice(2),x2=arg.includes('--2x'),pilih=arg.filter(a=>!a.startsWith('--'));
-const daftar=konten.filter(d=>!pilih.length||pilih.some(p=>d.id===p||d.format===p||d.id.startsWith(p)));
+const daftar=konten.filter(d=>d.format!=='live'&&(!pilih.length||pilih.some(p=>d.id===p||d.format===p||d.id.startsWith(p))));
 if(!daftar.length){console.error('Tidak ada desain yang cocok:',pilih);process.exit(1)}
 const b=await chromium.launch();let gagal=0;
 for(const d of daftar){const[w,h]=UKURAN[d.format];

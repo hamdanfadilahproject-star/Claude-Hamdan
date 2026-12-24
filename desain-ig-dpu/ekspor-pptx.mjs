@@ -1,12 +1,13 @@
 // node ekspor-pptx.mjs [id|feed|story|reels] -> output/editable/<id>.pptx  (impor ke Canva: teks, bidang, foto, logo terpisah)
-import konten from './konten.mjs';import {render,UKURAN} from './sistem/layout.mjs';import {AKAR,url} from './sistem/komponen.mjs';
+import konten from './konten.mjs';import {render,UKURAN} from './sistem/layout.mjs';import {LIVE,renderLive} from './sistem/live.mjs';import {AKAR,url} from './sistem/komponen.mjs';
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';import Pptx from 'pptxgenjs';
 const {chromium}=createRequire('/')('playwright');const pilih=process.argv.slice(2);
-const daftar=konten.filter(d=>!pilih.length||pilih.some(p=>d.format===p||d.id.startsWith(p)));
+const semua=[...konten,...Object.keys(LIVE).map((l,i)=>({id:`live-0${i+1}-${l}`,format:'live',layout:l,lokasi:'NAMA LOKASI'}))];
+const daftar=semua.filter(d=>!pilih.length||pilih.some(p=>d.format===p||d.id.startsWith(p)));
 const hex=c=>{const m=c.match(/[\d.]+/g);return m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('').toUpperCase()};
 const b=await chromium.launch();const I=v=>v/96;
-for(const d of daftar){const[w,h]=UKURAN[d.format];if(d.dariFeed)d.feed=url(`output/feed/${d.dariFeed}.png`);
- const tmp=path.join(AKAR,`.tmp-p-${d.id}.html`);fs.writeFileSync(tmp,render(d));
+for(const d of daftar){const[w,h]=(UKURAN[d.format]||[1080,1920]);if(d.dariFeed)d.feed=url(`output/feed/${d.dariFeed}.png`);
+ const tmp=path.join(AKAR,`.tmp-p-${d.id}.html`);fs.writeFileSync(tmp,d.format==='live'?renderLive(d):render(d));
  const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:1.5});await p.goto('file://'+tmp);await p.waitForFunction('window.siap');
  const el=await p.evaluate(()=>[...document.querySelectorAll('.r,.v,.logo,.t')].map((e,i)=>{e.dataset.i=i;const c=getComputedStyle(e),r=e.getBoundingClientRect(),o={i,x:r.left,y:r.top,w:r.width,h:r.height};
   if(e.classList.contains('r'))return{...o,j:'r',c:c.backgroundColor,o:+c.opacity,r:parseFloat(c.borderRadius)||0};

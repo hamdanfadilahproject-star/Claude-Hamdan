@@ -1,6 +1,6 @@
 ---
 name: desain-ig-dpu
-description: Membuat desain Instagram (Feed, Story, Cover Reels) resmi Dinas Pekerjaan Umum Kota Balikpapan dengan brand system terkunci. Pakai setiap kali diminta "buatkan Feed/Story/Cover Reels/infografis/ucapan ..." untuk Dinas PU, atau saat pengguna mengirim foto dokumentasi Dinas PU.
+description: Membuat desain Instagram (Feed, Story, Cover Reels, Live Report Harian) resmi Dinas Pekerjaan Umum Kota Balikpapan dengan brand system terkunci. Pakai setiap kali diminta "buatkan Feed/Story/Cover Reels/Live Report/infografis/ucapan ..." untuk Dinas PU, atau saat pengguna mengirim foto dokumentasi Dinas PU.
 ---
 # Desain Instagram Dinas PU Kota Balikpapan
 
@@ -32,8 +32,17 @@ Semua ada di `desain-ig-dpu/`. Kerjakan hanya saat diminta; jangan riset atau me
 
 `nada`: terang, putih, navy, biru. Ilustrasi: jembatan, jalan, drainase, sda, gedung, kota, lapangan, rapat, bersih.
 
+## Live Report Harian (Story 1080 × 1920)
+Pengguna mengirim foto lapangan dan nama lokasi. Tunggu perintah; lokasi tidak boleh ditebak, tanyakan bila belum ada.
+1. Lihat semua foto, pilih yang terbaik (paling banyak 4), olah dengan `olah-foto.py`.
+2. `node buat-live.mjs --lokasi "JALAN ..." --foto foto/a-olah.jpg foto/b-olah.jpg --fokus "50% 40%" "50% 60%"`. Foto pertama menjadi foto utama. Layout dipilih otomatis; ganti dengan `--layout`.
+3. Layout: `satu`, `dua-tegak`, `dua-mendatar`, `tiga` (sel sangat lebar 3,4:1, hanya untuk panorama), `utama` (1 besar + 2 kecil, pilihan umum untuk 3 foto), `empat`.
+4. Lihat PNG di `output/live-report/harian/`. Atur `--fokus` sampai objek pekerjaan tidak terpotong atau tertutup kop (y 246–484 pada `satu`) dan label lokasi (y 1376–1472). Lalu kirim.
+Template kosong: `node buat-live.mjs`, lalu wajib `python3 sistem/cek-alpha.py`.
+
 ## Aturan yang tidak boleh dilanggar
 - Enam elemen identitas selalu ada: logo Pemkot asli, tulisan DINAS PEKERJAAN UMUM KOTA BALIKPAPAN, BerAKHLAK putih, Balikpapan Nyaman putih, @dpu_balikpapan, dpu.balikpapan.go.id. Pakai `Kop`, `Kaki`, `Pendukung`; jangan buat ulang atau mengubah logo.
+- Hierarki logo: Pemkot dan nama instansi dominan; BerAKHLAK dan Balikpapan Nyaman kecil (260 dan 124 px pada kanvas 1080). Jangan samakan ukuran ketiganya, jangan ulang logo dalam satu desain. Foto dan konten tetap fokus utama.
 - Jangan mengarang fakta, angka, tanggal, nama, atau kutipan. Yang belum diketahui ditanyakan, atau dibiarkan dalam [kurung siku].
 - Foto: hanya koreksi non-generatif. Jangan menambah, menghapus, atau merekonstruksi objek.
 - Visual AI tidak boleh tampil sebagai dokumentasi. Bila tampak seperti proyek nyata, beri tanda "Ilustrasi".

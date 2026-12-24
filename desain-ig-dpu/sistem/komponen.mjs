@@ -39,15 +39,16 @@ export const profil=(w,h,{x1=.62,turun=44}={})=>`polygon(0 0,100% 0,100% ${h-tur
 export const Gambar=(x,y,w,h,f)=>`<img class="logo" data-file="${f}" src="${url(f)}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
 
 // ---- SISTEM LOGO (dikunci: jangan ubah per desain) ----
-export const Kop=(nada='terang',{x=M,y=56,k=1}={})=>{const n=NADA[nada],h=116*k,w=h*409/488;
- return Gambar(x,y,w,h,'logo/pemkot.png')+Tumpuk(x+w+22*k,y+24*k,460*k,[
-  T('DINAS PEKERJAAN UMUM',{s:28*k,w:800,c:n.judul,lh:1.22,ls:.005}),T('KOTA BALIKPAPAN',{s:28*k,w:500,c:n.judul,lh:1.22,ls:.005,f:'pjs'})])};
+export const Kop=(nada='terang',{x=M,y=56,k=1}={})=>{const n=NADA[nada],h=128*k,w=h*409/488;
+ return Gambar(x,y,w,h,'logo/pemkot.png')+Tumpuk(x+w+22*k,y+27*k,480*k,[
+  T('DINAS PEKERJAAN UMUM',{s:30*k,w:800,c:n.judul,lh:1.22,ls:.005}),T('KOTA BALIKPAPAN',{s:30*k,w:500,c:n.judul,lh:1.22,ls:.005,f:'pjs'})])};
 export const KANAL={instagram:'@dpu_balikpapan',situs:'dpu.balikpapan.go.id'};
 export const Kanal=(x,y,c='#FFFFFF',k=1)=>{const g=`fill="none" stroke="${c}" stroke-width="2.4"`,b=(yy,ikon,t,n)=>V(x,yy,28*k,28*k,`<g transform="scale(${k})">${ikon}</g>`,n)+Tumpuk(x+38*k,yy-1*k,260*k,[T(t,{s:22*k,w:600,c,lh:1.35,f:'inter'})]);
  return b(y,`<rect x="3" y="3" width="22" height="22" rx="6.5" ${g}/><circle cx="14" cy="14" r="5.2" ${g}/><circle cx="20" cy="8" r="1.6" fill="${c}"/>`,KANAL.instagram,'ikon-instagram')
   +b(y+42*k,`<circle cx="14" cy="14" r="11" ${g}/><ellipse cx="14" cy="14" rx="4.8" ry="11" ${g}/><path d="M3 14H25" ${g}/>`,KANAL.situs,'ikon-situs')};
 // Baris identitas bawah: dua logo putih + kanal digital resmi. Dipakai semua format.
-export const Pendukung=(x,y)=>Gambar(x,y,396,396*629/3035,'logo/berakhlak-putih.png')+R(x+420,y+4,2,74,'#FFFFFF',{o:.45})+Gambar(x+446,y+3,190,190*687/1712,'logo/balikpapan-nyaman-putih.png')+Kanal(x+684,y+7);
+// Hierarki: Pemkot + nama instansi dominan; dua logo pendukung kecil (tinggi < setengah logo Pemkot).
+export const Pendukung=(x,y)=>Gambar(x,y+12,260,260*629/3035,'logo/berakhlak-putih.png')+R(x+280,y+14,2,50,'#FFFFFF',{o:.4})+Gambar(x+302,y+14,124,124*687/1712,'logo/balikpapan-nyaman-putih.png')+Kanal(x+684,y+4);
 // Kaki feed: pita berprofil saluran + dua logo putih + info
 export const Kaki=(H,{warna=W.navy,polos=false,tinggi=190}={})=>{const y=H-tinggi;
  return (polos?'':V(0,y,1080,tinggi,`<path d="M0 0 H752 L796 44 H1080 V${tinggi} H0Z" fill="${warna}"/><path d="M752 0 L796 44 H1080" fill="none" stroke="${W.emas}" stroke-width="5"/>`,'pita'))+

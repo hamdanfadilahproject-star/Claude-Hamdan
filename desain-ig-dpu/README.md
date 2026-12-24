@@ -2,6 +2,7 @@
 
 - `output/brand-design-system.pdf`: panduan warna, huruf, grid, logo, foto
 - `output/feed`, `output/story`, `output/reels`: PNG 1080 px
+- `output/live-report`: template Live Report transparan, master SVG, contoh
 - `output/editable`: PPTX dengan elemen terpisah, untuk diimpor ke Canva
 - `output/grid-preview.png`: pratinjau profil 3 kolom
 - `logo/`: logo siap pakai; `logo/asli/`: file asli

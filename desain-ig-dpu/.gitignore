@@ -1,4 +1,5 @@
 node_modules/
+output/live-report/harian/
 .tmp-*
 *@2x.png
 foto/*

@@ -14,6 +14,14 @@ const gedungBaris=(y,s,f,win,hmin,hmax,wmin=60,wmax=120)=>{const r=rng(s);let o=
   x+=w+(r()>.6?14*r():0)}return o};
 const wrap=s=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
 
+export const ekskavator=()=>{let s='';
+  const K='#E0B23A',KD='#B98E25';
+  s+=pg('430,850 505,790 700,480 660,440 610,455',K)+pg('610,455 660,440 700,480 640,520',KD)+pg('655,450 700,470 850,770 800,800',K)+ln(520,800,650,560,'#DDE4EB',13)+ln(665,520,790,690,'#DDE4EB',11);
+  s+=ph('M790 770 L862 752 L905 850 Q880 925 795 905 L770 860 Z',ND)+pg('770,860 760,886 782,884',ND)+pg('795,905 780,925 806,914',ND);
+  s+=ph('M130 800 L330 790 L330 650 Q332 632 350 632 L455 632 L505 770 L505 935 L130 935 Q112 935 112 915 L112 822 Q112 800 130 800Z',K)+ph('M352 656 L440 656 L480 778 L352 778Z','#CFE2F3')+r1(130,840,190,12,KD)+r1(130,866,190,12,KD)+r1(130,892,190,12,KD)+r1(345,632,8,300,KD);
+  s+=r1(200,935,190,30,ND)+`<rect x="80" y="958" width="450" height="116" rx="58" fill="${ND}"/><rect x="104" y="980" width="402" height="72" rx="36" fill="#49586A"/>`;
+  for(const x of[142,204,266,328,390,466])s+=`<circle cx="${x}" cy="1016" r="24" fill="${ND}"/><circle cx="${x}" cy="1016" r="9" fill="${Y}"/>`;
+  return s};
 // titik fokus vertikal tiap ilustrasi saat dipotong melebar
 export const FOKUS={jembatan:.5,jalan:.66,drainase:.6,sda:.7,gedung:.42,kota:.6,lapangan:.56,rapat:.46,bersih:.68,sosok:.56,kosong:.5};
 export const ilustrasi={
@@ -73,13 +81,7 @@ export const ilustrasi={
  lapangan(){ let s=sky('#1F66B4','#9CC2E3','#F6EBCB',980)+`<circle cx="830" cy="470" r="90" fill="#FCF3D6"/>`+bukit(880,40,'#8FB6DB',1.3)+gedungBaris(930,8,'#6394C6',null,40,170,60,120)+bukit(960,26,'#3C76B4',2);
   s+=ph('M0 1010 L300 985 L700 1000 L1080 975 L1080 1350 L0 1350Z','#B99A5B')+ph('M0 1090 Q300 1050 620 1085 T1080 1070 L1080 1350 L0 1350Z','#8E7647');
   s+=ph('M700 1090 Q770 950 880 925 Q990 950 1080 1060 L1080 1110 L700 1110Z','#A5884F');
-  // ekskavator
-  const K='#E0B23A',KD='#B98E25';
-  s+=pg('430,850 505,790 700,480 660,440 610,455',K)+pg('610,455 660,440 700,480 640,520',KD)+pg('655,450 700,470 850,770 800,800',K)+ln(520,800,650,560,'#DDE4EB',13)+ln(665,520,790,690,'#DDE4EB',11);
-  s+=ph('M790 770 L862 752 L905 850 Q880 925 795 905 L770 860 Z',ND)+pg('770,860 760,886 782,884',ND)+pg('795,905 780,925 806,914',ND);
-  s+=ph('M130 800 L330 790 L330 650 Q332 632 350 632 L455 632 L505 770 L505 935 L130 935 Q112 935 112 915 L112 822 Q112 800 130 800Z',K)+ph('M352 656 L440 656 L480 778 L352 778Z','#CFE2F3')+r1(130,840,190,12,KD)+r1(130,866,190,12,KD)+r1(130,892,190,12,KD)+r1(345,632,8,300,KD);
-  s+=r1(200,935,190,30,ND)+`<rect x="80" y="958" width="450" height="116" rx="58" fill="${ND}"/><rect x="104" y="980" width="402" height="72" rx="36" fill="#49586A"/>`;
-  for(const x of[142,204,266,328,390,466])s+=`<circle cx="${x}" cy="1016" r="24" fill="${ND}"/><circle cx="${x}" cy="1016" r="9" fill="${Y}"/>`;
+  s+=ekskavator();
   for(const[x,k]of[[640,1],[960,1.35]])s+=pg(`${x-34*k},1180 ${x+34*k},1180 ${x+7*k},${1180-104*k} ${x-7*k},${1180-104*k}`,'#E8743B')+pg(`${x-24*k},${1180-34*k} ${x+24*k},${1180-34*k} ${x+17*k},${1180-60*k} ${x-17*k},${1180-60*k}`,L)+r1(x-48*k,1176,96*k,12*k,'#A94D20');
   return wrap(s)},
  rapat(){ let s=r1(0,0,1080,1350,'#DCE6F0')+r1(0,0,1080,150,'#C3D3E3');
