@@ -51,4 +51,6 @@ export default [
  {id:'story-11-natal-2026',mode:'B',format:'story',layout:'natal',pembuka:'Selamat Hari Raya',judul:'Natal',sub:'Semoga damai dan sukacita Natal menyertai kita semua.',tanggal:'25 Desember 2026'},
  {id:'feed-22-natal-2026-foto',mode:'B',format:'feed',layout:'ucapan-foto',gambar:{foto:'foto/natal-feed.jpg'},pembuka:'Selamat Hari Raya',judul:'Natal',sub:'Semoga damai dan sukacita Natal menyertai kita semua.',tanggal:'25 Desember 2026'},
  {id:'story-12-natal-2026-foto',mode:'B',format:'story',layout:'ucapan-foto',gambar:{foto:'foto/natal-story.jpg'},pembuka:'Selamat Hari Raya',judul:'Natal',sub:'Semoga damai dan sukacita Natal menyertai kita semua.',tanggal:'25 Desember 2026'},
+ {id:'feed-23-natal-tahun-baru-2027',mode:'B',format:'feed',layout:'ucapan-lapis',lapis:'foto/natal-lapis',judul:'Selamat Hari Natal\n& Tahun Baru 2027',sub:'Semoga Natal dipenuhi cinta dan kedamaian, serta Tahun Baru membawa kebahagiaan, kesuksesan, dan awal yang lebih baik.'},
+ {id:'story-13-natal-tahun-baru-2027',mode:'B',format:'story',layout:'ucapan-lapis',lapis:'foto/natal-lapis',judul:'Selamat Hari Natal\n& Tahun Baru 2027',sub:'Semoga Natal dipenuhi cinta dan kedamaian, serta Tahun Baru membawa kebahagiaan, kesuksesan, dan awal yang lebih baik.'},
 ];

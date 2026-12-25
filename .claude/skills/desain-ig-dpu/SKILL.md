@@ -27,6 +27,7 @@ Semua ada di `desain-ig-dpu/`. Kerjakan hanya saat diminta; jangan riset atau me
 | feed | tebal | satu pernyataan kampanye atau edukasi |
 | feed | grafik, capaian, langkah, penampang | data, angka, tahapan, penjelasan saluran |
 | feed, story | ucapan-foto | ucapan dengan foto penuh, ruang teks kiri atas (contoh komposit: `sistem/komposit-natal.py`; foto stok berlisensi bebas, file mentah tidak di-commit) |
+| feed, story | ucapan-lapis | ucapan latar putih dari gambar kiriman yang dipisah menjadi lapisan (`sistem/lapis-natal.py`), kop dan teks di tengah |
 | feed, story | natal | ucapan Natal: pohon dari jalan berkelok (`sistem/natal.mjs`) |
 | feed | ucapan | hari besar (`ornamen`: bintang, bulan, atau kosong) |
 | story | foto, penuh, daftar, tebal, polling, bandingkan, progres, ucapan, repost | |

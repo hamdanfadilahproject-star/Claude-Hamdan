@@ -6,6 +6,12 @@ const GELAP='#081C35';
 // ornamen ucapan: bintang (Natal) atau bulan (Idulfitri, Ramadan); kosongkan untuk hari besar lain
 const hias=(d,x,y)=>d.ornamen==='bintang'?V(x-110,y-150,220,440,`<path d="M110 0 L120 135 L160 100 L128 141 L220 150 L128 159 L160 200 L120 165 L110 440 L100 165 L60 200 L92 159 L0 150 L92 141 L60 100 L100 135Z" fill="#F7E3A4"/>`,'ornamen'):d.ornamen==='bulan'?V(x-90,y-90,180,180,`<path d="M120 8 A84 84 0 1 0 172 112 A68 68 0 1 1 120 8Z" fill="#F2CF72"/>`,'ornamen'):'';
 
+// Ucapan lapis: latar salju + empat sudut cemara + pohon + teks tengah. Lapisan terpisah agar bisa digeser di PPTX/Canva.
+const LAPIS={pohon:[710,955],ka:[630,305],kn:[305,812],ba:[300,815],bn:[630,310]};
+const lapis=(d,H,f,{a,b,dasar,py,ph})=>{const g=(n,x,y,k)=>Foto(x,y,Math.round(LAPIS[n][0]*k),Math.round(LAPIS[n][1]*k),{foto:`${d.lapis}/${n}.png`}).replace('data-nama="foto"',`data-nama="${n}"`),w=(n,k)=>Math.round(LAPIS[n][0]*k),t=(n,k)=>Math.round(LAPIS[n][1]*k),kp=ph/955;
+ return Foto(0,0,1080,H,{foto:`${d.lapis}/salju-${f}.png`})+g('ka',0,0,a)+g('kn',1080-w('kn',a),0,a)+g('ba',0,dasar-t('ba',b),b)+g('bn',1080-w('bn',b),dasar+44-t('bn',b),b)+g('pohon',Math.round(540-355*kp),py,kp)};
+const kopTengah=(y,k)=>Kop('putih',{x:Math.round((1080-508*k)/2),y,k});
+
 // ================= FEED 1080x1350 =================
 const F=1350;
 const feed={
@@ -80,6 +86,9 @@ const feed={
   return bg(F,n.latar)+Foto(0,380,1080,970,typeof d.gambar==='string'?{ilustrasi:d.gambar,y:.43}:d.gambar)+R(0,380,1080,970,n.latar,{o:.25})+Gradasi(0,378,1080,640,n.latar,1,0)+hias(d,900,560)+Kop(na)
    +Tumpuk(M,250,L,[T(d.pembuka,{s:44,w:500,c:n.judul,lh:1.25,mb:10}),J(d.judul,140,n.judul,{maks:310,lh:.98,ls:-.028,hl:n.aksen}),T(d.sub,{s:30,c:n.judul,lh:1.5,mt:28,lebar:700}),Ket(d,n,30)])
    +Kaki(F,{warna:na==='navy'?W.biru:W.navy})},
+ // L. Ucapan lapis: gambar kiriman yang dipisah menjadi lapisan (sistem/lapis-natal.py)
+ 'ucapan-lapis'(d){return lapis(d,F,'feed',{a:.56,b:.42,dasar:1162,py:186,ph:620})+kopTengah(52,.92)
+   +Tumpuk(120,832,840,[J(d.judul,74,W.navy,{a:'center',maks:170}),T(d.sub,{s:27,w:500,c:'#3A4B5F',lh:1.45,mt:18,a:'center'})])+Kaki(F)},
  // K. Ucapan foto: gambar penuh, ruang teks di kiri atas (y 230–640)
  'ucapan-foto'(d){return Foto(0,0,1080,F,d.gambar)+Kop('navy')
    +Tumpuk(M,232,600,[T(d.pembuka,{s:44,w:500,c:'#fff',lh:1.25}),J(d.judul,190,'#fff',{lh:1,ls:-.035})])
@@ -121,6 +130,8 @@ const story={
  ucapan(d){const na=d.nada||'navy',n=NADA[na];
   return bg(S,n.latar)+Foto(0,600,1080,970,typeof d.gambar==='string'?{ilustrasi:d.gambar,y:.43}:d.gambar)+R(0,600,1080,970,n.latar,{o:.25})+Gradasi(0,598,1080,640,n.latar,1,0)+hias(d,906,800)+kop(na)
    +Tumpuk(M,450,L,[T(d.pembuka,{s:50,w:500,c:n.judul,lh:1.25,mb:10}),J(d.judul,156,n.judul,{maks:480,lh:.98,ls:-.028,hl:n.aksen}),T(d.sub,{s:35,c:n.judul,lh:1.45,mt:28,lebar:700}),T(d.tanggal,{s:32,w:700,c:n.aksen,mt:24})])+kakiStory(na==='navy'?W.biru:W.navy)},
+ 'ucapan-lapis'(d){return lapis(d,S,'story',{a:.8,b:.5,dasar:1402,py:392,ph:600})+kopTengah(250,.95)
+   +Tumpuk(140,1014,800,[J(d.judul,84,W.navy,{a:'center',maks:200}),T(d.sub,{s:31,w:500,c:'#3A4B5F',lh:1.42,mt:16,a:'center',lebar:720}).replace('max-width','margin-left:40px;max-width')])+kakiStory()},
  'ucapan-foto'(d){return Foto(0,0,1080,S,d.gambar)+kop('navy')
    +Tumpuk(M,440,L,[T(d.pembuka,{s:52,w:500,c:'#fff',lh:1.25}),J(d.judul,220,'#fff',{lh:1,ls:-.035})])
    +Tumpuk(M,752,600,[T(d.sub,{s:33,w:500,c:'#fff',lh:1.45}),T(d.tanggal,{s:31,w:700,c:'#F2CF72',mt:16,lh:1.4})])+kakiStory()},
