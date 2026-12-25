@@ -8,8 +8,8 @@ const hias=(d,x,y)=>d.ornamen==='bintang'?V(x-110,y-150,220,440,`<path d="M110 0
 
 // Ucapan lapis: latar salju + empat sudut cemara + pohon + teks tengah. Lapisan terpisah agar bisa digeser di PPTX/Canva.
 const LAPIS={pohon:[710,955],ka:[630,305],kn:[305,812],ba:[300,815],bn:[630,310]};
-const lapis=(d,H,f,{a,b,dasar,py,ph})=>{const g=(n,x,y,k)=>Foto(x,y,Math.round(LAPIS[n][0]*k),Math.round(LAPIS[n][1]*k),{foto:`${d.lapis}/${n}.png`}).replace('data-nama="foto"',`data-nama="${n}"`),w=(n,k)=>Math.round(LAPIS[n][0]*k),t=(n,k)=>Math.round(LAPIS[n][1]*k),kp=ph/955;
- return Foto(0,0,1080,H,{foto:`${d.lapis}/salju-${f}.png`})+g('ka',0,0,a)+g('kn',1080-w('kn',a),0,a)+g('ba',0,dasar-t('ba',b),b)+g('bn',1080-w('bn',b),dasar+44-t('bn',b),b)+g('pohon',Math.round(540-355*kp),py,kp)};
+const lapis=(d,H,f,{a,b=1,dasar,py,ph,bawah=true})=>{const g=(n,x,y,k)=>Foto(x,y,Math.round(LAPIS[n][0]*k),Math.round(LAPIS[n][1]*k),{foto:`${d.lapis}/${n}.png`}).replace('data-nama="foto"',`data-nama="${n}"`),w=(n,k)=>Math.round(LAPIS[n][0]*k),t=(n,k)=>Math.round(LAPIS[n][1]*k),kp=ph/955;
+ return Foto(0,0,1080,H,{foto:`${d.lapis}/salju-${f}.png`})+g('ka',0,0,a)+g('kn',1080-w('kn',a),0,a)+(bawah?g('ba',0,dasar-t('ba',b),b)+g('bn',1080-w('bn',b),dasar+44-t('bn',b),b):'')+g('pohon',Math.round(540-355*kp),py,kp)};
 const kopTengah=(y,k)=>Kop('putih',{x:Math.round((1080-508*k)/2),y,k});
 
 // ================= FEED 1080x1350 =================
@@ -130,8 +130,12 @@ const story={
  ucapan(d){const na=d.nada||'navy',n=NADA[na];
   return bg(S,n.latar)+Foto(0,600,1080,970,typeof d.gambar==='string'?{ilustrasi:d.gambar,y:.43}:d.gambar)+R(0,600,1080,970,n.latar,{o:.25})+Gradasi(0,598,1080,640,n.latar,1,0)+hias(d,906,800)+kop(na)
    +Tumpuk(M,450,L,[T(d.pembuka,{s:50,w:500,c:n.judul,lh:1.25,mb:10}),J(d.judul,156,n.judul,{maks:480,lh:.98,ls:-.028,hl:n.aksen}),T(d.sub,{s:35,c:n.judul,lh:1.45,mt:28,lebar:700}),T(d.tanggal,{s:32,w:700,c:n.aksen,mt:24})])+kakiStory(na==='navy'?W.biru:W.navy)},
- 'ucapan-lapis'(d){return lapis(d,S,'story',{a:.8,b:.5,dasar:1402,py:392,ph:600})+kopTengah(250,.95)
-   +Tumpuk(140,1014,800,[J(d.judul,84,W.navy,{a:'center',maks:200}),T(d.sub,{s:31,w:500,c:'#3A4B5F',lh:1.42,mt:16,a:'center',lebar:720}).replace('max-width','margin-left:40px;max-width')])+kakiStory()},
+ 'ucapan-lapis'(d){const k=.9,w=Math.round(630*k),h=Math.round(310*k),g=(x,n,f)=>Foto(x,S-h,w,h,{foto:`${d.lapis}/bn.png`}).replace('data-nama="foto"',`data-nama="${n}"`).replace('<img ',f?'<img class="cermin" ':'<img ').replace('width:100%;height:100%;',f?'width:100%;height:100%;transform:scaleX(-1);':'width:100%;height:100%;');
+  // bagian bawah: pita identitas pendek, lalu rangkaian cemara sampai tepi kanvas (area UI Instagram, hanya hiasan)
+  return lapis(d,S,'story',{a:.8,dasar:1402,py:384,ph:650,bawah:false})+kopTengah(250,.95)
+   +Tumpuk(90,1056,900,[J(d.judul,90,W.navy,{a:'center',maks:200})])+Tumpuk(130,1264,820,[T(d.sub,{s:30,w:500,c:'#3A4B5F',lh:1.42,a:'center'})])
+   +V(0,1424,1080,234,`<path d="M0 0 H752 L796 44 H1080 V230 H328 L284 186 H0Z" fill="${W.navy}"/><path d="M752 0 L796 44 H1080 M0 186 H284 L328 230 H1080" fill="none" stroke="${W.emas}" stroke-width="5"/>`,'pita')+Pendukung(M,1492)
+   +g(0,'cemara-kiri',1)+g(1080-w,'cemara-kanan',0)},
  'ucapan-foto'(d){return Foto(0,0,1080,S,d.gambar)+kop('navy')
    +Tumpuk(M,440,L,[T(d.pembuka,{s:52,w:500,c:'#fff',lh:1.25}),J(d.judul,220,'#fff',{lh:1,ls:-.035})])
    +Tumpuk(M,752,600,[T(d.sub,{s:33,w:500,c:'#fff',lh:1.45}),T(d.tanggal,{s:31,w:700,c:'#F2CF72',mt:16,lh:1.4})])+kakiStory()},
