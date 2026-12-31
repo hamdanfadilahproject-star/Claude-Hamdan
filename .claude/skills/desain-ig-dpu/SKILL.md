@@ -12,7 +12,7 @@ Semua ada di `desain-ig-dpu/`. Kerjakan hanya saat diminta; jangan riset atau me
 3. **Pilih layout** (tabel di bawah) sesuai orientasi foto dan jumlah informasi, jangan satu template untuk semua.
 4. **Tambah entri** di `konten.mjs` dengan id baru (`feed-21-...`). Contoh foto: `gambar:{foto:'foto/x-olah.jpg', fokus:'50% 40%'}`.
 5. **Render:** `node buat.mjs <id>` (QC otomatis: logo, proporsi, kanal, area aman, tumpang tindih). Lihat PNG-nya, pastikan judul dan logo tidak menutupi wajah atau objek pekerjaan. Hanya serahkan yang berstatus SIAP TAYANG.
-6. **Versi edit Canva:** `npm i` sekali, lalu `node ekspor-pptx.mjs <id>`. Kirim PNG dan PPTX.
+6. **Hasil akhir: PNG saja.** Jangan membuat atau mengirim PPTX kecuali pengguna memintanya (`npm i` sekali, lalu `node ekspor-pptx.mjs <id>`).
 
 ## Layout
 | Format | Layout | Cocok untuk |
@@ -44,12 +44,12 @@ Hashtag utama wajib di setiap caption, ejaan persis: `#Balikpapan #BalikpapanNya
 
 ## Live Report Harian (Story 1080 × 1920)
 Pengguna mengirim foto lapangan. Tunggu perintah.
-**Lokasi:** jangan menebak, mengarang, atau membaca lokasi dari foto/metadata. Bila pengguna memberi nama lokasi, masukkan persis: ejaan, singkatan, dan huruf besar-kecil tidak diubah. Bila tidak diberi, biarkan kolom kosong (tanpa `--lokasi`) dan kirim juga versi PPTX agar bisa diketik sendiri.
+**Lokasi:** jangan menebak, mengarang, atau membaca lokasi dari foto/metadata. Bila pengguna memberi nama lokasi, masukkan persis: ejaan, singkatan, dan huruf besar-kecil tidak diubah. Bila tidak diberi, biarkan kolom kosong (tanpa `--lokasi`) dan tawarkan untuk mengisinya setelah pengguna memberi nama lokasi.
 1. Lihat semua foto, pilih yang terbaik (paling banyak 4), olah dengan `olah-foto.py`.
 2. `node buat-live.mjs --lokasi "..." --foto foto/a-olah.jpg foto/b-olah.jpg --fokus "50% 40%" "50% 60%"`. Foto pertama menjadi foto utama. Layout dipilih otomatis; ganti dengan `--layout`.
 3. Layout: `satu`, `dua-tegak`, `dua-mendatar`, `tiga` (sel sangat lebar 3,5:1, hanya untuk panorama), `utama` (1 besar + 2 kecil, pilihan umum untuk 3 foto), `empat`.
 4. Lihat PNG di `output/live-report/harian/`. Atur `--fokus` sampai objek pekerjaan tidak terpotong; pada `satu`, kop menutup y 246–484. Lalu kirim.
-5. Versi editable: `node ekspor-pptx.mjs output/live-report/harian/<nama>.json`.
+5. Versi editable, hanya bila diminta: `node ekspor-pptx.mjs output/live-report/harian/<nama>.json`.
 Template kosong: `node buat-live.mjs`, lalu wajib `python3 sistem/cek-alpha.py`.
 
 ## Aturan yang tidak boleh dilanggar
