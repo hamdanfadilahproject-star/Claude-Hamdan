@@ -12,7 +12,7 @@ Semua ada di `desain-ig-dpu/`. Kerjakan hanya saat diminta; jangan riset atau me
 3. **Pilih layout** (tabel di bawah) sesuai orientasi foto dan jumlah informasi, jangan satu template untuk semua.
 4. **Tambah entri** di `konten.mjs` dengan id baru (`feed-21-...`). Contoh foto: `gambar:{foto:'foto/x-olah.jpg', fokus:'50% 40%'}`.
 5. **Render:** `node buat.mjs <id>` (QC otomatis: logo, proporsi, kanal, area aman, tumpang tindih). Lihat PNG-nya, pastikan judul dan logo tidak menutupi wajah atau objek pekerjaan. Hanya serahkan yang berstatus SIAP TAYANG.
-6. **Hasil akhir: PNG saja.** Jangan membuat atau mengirim PPTX kecuali pengguna memintanya (`npm i` sekali, lalu `node ekspor-pptx.mjs <id>`).
+6. **Hasil akhir: PNG saja.** Jangan mengirim PPTX kecuali pengguna memintanya. **Versi editable ditaruh di Canva pengguna**, kirim tautannya: unggah tiap lapisan gambar (`create-upload-url`), susun dengan `edit-design-v2` (koordinat dari `layout.mjs`), lalu bandingkan thumbnail dengan PNG. Unggahan langsung menolak PPTX. Plus Jakarta Sans tidak ada di daftar font alat Canva, jadi teks memakai Inter. Bidang dan garis transparan kehilangan opasitas saat diimpor: setel ulang.
 
 ## Layout
 | Format | Layout | Cocok untuk |
@@ -49,7 +49,7 @@ Pengguna mengirim foto lapangan. Tunggu perintah.
 2. `node buat-live.mjs --lokasi "..." --foto foto/a-olah.jpg foto/b-olah.jpg --fokus "50% 40%" "50% 60%"`. Foto pertama menjadi foto utama. Layout dipilih otomatis; ganti dengan `--layout`.
 3. Layout: `satu`, `dua-tegak`, `dua-mendatar`, `tiga` (sel sangat lebar 3,5:1, hanya untuk panorama), `utama` (1 besar + 2 kecil, pilihan umum untuk 3 foto), `empat`.
 4. Lihat PNG di `output/live-report/harian/`. Atur `--fokus` sampai objek pekerjaan tidak terpotong; pada `satu`, kop menutup y 246–484. Lalu kirim.
-5. Versi editable, hanya bila diminta: `node ekspor-pptx.mjs output/live-report/harian/<nama>.json`.
+5. Versi editable, bila diminta: taruh di Canva (aturan 6).
 Template kosong: `node buat-live.mjs`, lalu wajib `python3 sistem/cek-alpha.py`.
 
 ## Aturan yang tidak boleh dilanggar
