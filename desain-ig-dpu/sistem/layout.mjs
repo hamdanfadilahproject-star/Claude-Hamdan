@@ -1,5 +1,5 @@
 import {natal} from './natal.mjs';
-import {aturMode,ambilTanda,W,M,NADA,T,J,R,Tumpuk,V,Gradasi,Foto,profil,Kop,Pendukung,Kaki,Ket,Label,Skala,halaman} from './komponen.mjs';
+import {aturMode,ambilTanda,W,M,NADA,T,J,R,Tumpuk,V,Gradasi,Foto,profil,Kop,Pendukung,KopRingkas,KanalBaris,Kaki,Ket,Label,Skala,halaman} from './komponen.mjs';
 const L=1080-2*M;
 const bg=(H,c)=>R(0,0,1080,H,c);
 const GELAP='#081C35';
@@ -11,6 +11,15 @@ const LAPIS={pohon:[710,955],ka:[630,305],kn:[305,812],ba:[300,815],bn:[630,310]
 const lapis=(d,H,f,{a,b=1,dasar,py,ph,bawah=true})=>{const g=(n,x,y,k)=>Foto(x,y,Math.round(LAPIS[n][0]*k),Math.round(LAPIS[n][1]*k),{foto:`${d.lapis}/${n}.png`}).replace('data-nama="foto"',`data-nama="${n}"`),w=(n,k)=>Math.round(LAPIS[n][0]*k),t=(n,k)=>Math.round(LAPIS[n][1]*k),kp=ph/955;
  return Foto(0,0,1080,H,{foto:`${d.lapis}/salju-${f}.png`})+g('ka',0,0,a)+g('kn',1080-w('kn',a),0,a)+(bawah?g('ba',0,dasar-t('ba',b),b)+g('bn',1080-w('bn',b),dasar+44-t('bn',b),b):'')+g('pohon',Math.round(540-355*kp),py,kp)};
 const kopTengah=(y,k)=>Kop('putih',{x:Math.round((1080-508*k)/2),y,k});
+
+// Tahun baru: lapisan foto terpisah (latar, jalan cahaya, angka-jendela, pekerja) supaya tetap bisa digeser di Canva
+const lapisTB=(d,H,f,{ay,ah,jy,px,pw,pb})=>{const g=(n,x,y,w,h,b)=>Foto(x,y,w,h,{foto:`${d.lapis}/${b}`}).replace('data-nama="foto"',`data-nama="${n}"`),ph=Math.round(pw*TBP);
+ return Foto(0,0,1080,H,{foto:`${d.lapis}/latar-${f}.jpg`})+g('jalan',0,jy,1080,H-jy,`jalan-${f}.png`)+g('angka-2027',0,ay,1080,ah,`angka-${f}.png`)+g('pekerja',px,pb-ph,pw,ph,'pekerja.png')};
+const TBP=1.3367;
+// Kaki minimalis: tanpa pita dan garis; gambar memudar halus ke navy, identitas duduk langsung di atasnya
+const kakiPudar=(H,y0,y1,yl,o=1)=>Gradasi(0,y0,1080,y1-y0,W.navy,0,o)+R(0,y1,1080,H-y1,W.navy,{o})+KanalBaris(yl);
+// kata berblok emas di akhir kalimat; dx = lebar kalimat sebelum kata
+const katakunci=(x,y,s,a,b,dx,w)=>Tumpuk(x,y,dx+20,[T(a,{s,w:500,c:'#fff',lh:1.3,f:'pjs'})])+R(x+dx,y-6,w,s*1.3+12,'#F2CF72',{r:8})+Tumpuk(x+dx,y,w,[T(b,{s,w:800,c:W.navy,lh:1.3,a:'center'})]);
 
 // ================= FEED 1080x1350 =================
 const F=1350;
@@ -89,6 +98,13 @@ const feed={
  // L. Ucapan lapis: gambar kiriman yang dipisah menjadi lapisan (sistem/lapis-natal.py)
  'ucapan-lapis'(d){return lapis(d,F,'feed',{a:.56,b:.42,dasar:1162,py:186,ph:620})+kopTengah(52,.92)
    +Tumpuk(120,832,840,[J(d.judul,74,W.navy,{a:'center',maks:170}),T(d.sub,{s:27,w:500,c:'#3A4B5F',lh:1.45,mt:18,a:'center'})])+Kaki(F)},
+ // M. Tahun baru, angka sebagai jendela foto kota + pekerja di depannya
+ 'ucapan-jendela'(d){return lapisTB(d,F,'feed',{ay:216,ah:873,jy:999,px:668,pw:440,pb:1290})+KopRingkas()
+   +Tumpuk(140,158,800,[J(d.judul,60,'#fff',{a:'center',maks:140})])+kakiPudar(F,1050,1236,1262)},
+ // N. Balok beton 3D + crane (render sistem/blok-2027.py): teks di kiri atas, x<840
+ 'ucapan-blok'(d){return Foto(0,0,1080,F,d.gambar)+R(0,0,1080,100,W.navy,{o:.96})+Gradasi(0,100,1080,110,W.navy,.96,0)+KopRingkas()
+   +Tumpuk(M,172,760,[T(d.pembuka,{s:84,w:300,c:'#fff',lh:1,ls:-.02})])+Tumpuk(M,256,780,[J(d.judul,132,'#fff',{lh:1,ls:-.04})])
+   +katakunci(M,420,34,d.sub,d.kunci,...d.ukur)+Gradasi(0,1130,1080,220,W.navy,0,.8)+KanalBaris(1262)},
  // K. Ucapan foto: gambar penuh, ruang teks di kiri atas (y 230–640)
  'ucapan-foto'(d){return Foto(0,0,1080,F,d.gambar)+Kop('navy')
    +Tumpuk(M,232,600,[T(d.pembuka,{s:44,w:500,c:'#fff',lh:1.25}),J(d.judul,190,'#fff',{lh:1,ls:-.035})])
@@ -136,6 +152,11 @@ const story={
    +Tumpuk(90,1056,900,[J(d.judul,90,W.navy,{a:'center',maks:200})])+Tumpuk(130,1264,820,[T(d.sub,{s:30,w:500,c:'#3A4B5F',lh:1.42,a:'center'})])
    +V(0,1424,1080,234,`<path d="M0 0 H752 L796 44 H1080 V230 H328 L284 186 H0Z" fill="${W.navy}"/><path d="M752 0 L796 44 H1080 M0 186 H284 L328 230 H1080" fill="none" stroke="${W.emas}" stroke-width="5"/>`,'pita')+Pendukung(M,1492)
    +g(0,'cemara-kiri',1)+g(1080-w,'cemara-kanan',0)},
+ 'ucapan-jendela'(d){return lapisTB(d,S,'story',{ay:488,ah:1033,jy:1431,px:636,pw:520,pb:1664})+KopRingkas(252)
+   +Tumpuk(90,376,900,[J(d.judul,78,'#fff',{a:'center',maks:180})])+kakiPudar(S,1400,1560,1548,.88)},
+ 'ucapan-blok'(d){return Foto(0,0,1080,S,d.gambar)+R(0,0,1080,330,W.navy,{o:.96})+Gradasi(0,330,1080,220,W.navy,.96,0)+KopRingkas(252)
+   +Tumpuk(M,424,760,[T(d.pembuka,{s:92,w:300,c:'#fff',lh:1,ls:-.02})])+Tumpuk(M,518,780,[J(d.judul,136,'#fff',{lh:1,ls:-.04})])
+   +katakunci(M,694,34,d.sub,d.kunci,...d.ukur)+KanalBaris(1548)+Gradasi(0,1700,1080,220,W.navy,0,.6)},
  'ucapan-foto'(d){return Foto(0,0,1080,S,d.gambar)+kop('navy')
    +Tumpuk(M,440,L,[T(d.pembuka,{s:52,w:500,c:'#fff',lh:1.25}),J(d.judul,220,'#fff',{lh:1,ls:-.035})])
    +Tumpuk(M,752,600,[T(d.sub,{s:33,w:500,c:'#fff',lh:1.45}),T(d.tanggal,{s:31,w:700,c:'#F2CF72',mt:16,lh:1.4})])+kakiStory()},

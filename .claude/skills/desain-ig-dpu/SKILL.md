@@ -28,10 +28,14 @@ Semua ada di `desain-ig-dpu/`. Kerjakan hanya saat diminta; jangan riset atau me
 | feed | grafik, capaian, langkah, penampang | data, angka, tahapan, penjelasan saluran |
 | feed, story | ucapan-foto | ucapan dengan foto penuh, ruang teks kiri atas (contoh komposit: `sistem/komposit-natal.py`; foto stok berlisensi bebas, file mentah tidak di-commit) |
 | feed, story | ucapan-lapis | ucapan latar putih dari gambar kiriman yang dipisah menjadi lapisan (`sistem/lapis-natal.py`), kop dan teks di tengah |
+| feed, story | ucapan-jendela | angka tahun sebagai jendela foto kota + pekerja (`sistem/komposit-tahun-baru.py`; foto stok Burst, mentahnya tidak di-commit) |
+| feed, story | ucapan-blok | adegan 3D balok beton + crane, teks kiri atas (`sistem/blok-2027.py`, Blender; model buatan sendiri) |
 | feed, story | natal | ucapan Natal: pohon dari jalan berkelok (`sistem/natal.mjs`) |
 | feed | ucapan | hari besar (`ornamen`: bintang, bulan, atau kosong) |
 | story | foto, penuh, daftar, tebal, polling, bandingkan, progres, ucapan, repost | |
 | reels | sinema (foto tegak), bingkai (foto mendatar), blok (ilustrasi) | |
+
+**Identitas ringkas (arahan pengguna 1 Januari 2027, mengikuti feed akun):** logo instansi kecil kiri atas dan logo pendukung kecil kanan atas (`KopRingkas`), bagian bawah hanya satu baris Instagram + situs (`KanalBaris`), tanpa pita, garis emas, atau hiasan bersudut. Pakai ini untuk desain baru; `Kop` + `Kaki` hanya untuk desain lama.
 
 `nada`: terang, putih, navy, biru. Ilustrasi: jembatan, jalan, drainase, sda, gedung, kota, lapangan, rapat, bersih.
 

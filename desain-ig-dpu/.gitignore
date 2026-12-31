@@ -6,3 +6,5 @@ foto/*
 !foto/BACA.md
 # PPTX berisi lapisan gambar kiriman yang lisensinya belum dipastikan
 output/editable/*-natal-tahun-baru-2027.pptx
+# PPTX dengan lapisan foto stok (tanpa redistribusi foto lepas)
+output/editable/*-tahun-baru-2027-kota.pptx

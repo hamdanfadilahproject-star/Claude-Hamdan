@@ -46,6 +46,11 @@ export const KANAL={instagram:'@dpu_balikpapan',situs:'dpu.balikpapan.go.id'};
 export const Kanal=(x,y,c='#FFFFFF',k=1)=>{const g=`fill="none" stroke="${c}" stroke-width="2.4"`,b=(yy,ikon,t,n)=>V(x,yy,28*k,28*k,`<g transform="scale(${k})">${ikon}</g>`,n)+Tumpuk(x+38*k,yy-1*k,260*k,[T(t,{s:22*k,w:600,c,lh:1.35,f:'inter'})]);
  return b(y,`<rect x="3" y="3" width="22" height="22" rx="6.5" ${g}/><circle cx="14" cy="14" r="5.2" ${g}/><circle cx="20" cy="8" r="1.6" fill="${c}"/>`,KANAL.instagram,'ikon-instagram')
   +b(y+42*k,`<circle cx="14" cy="14" r="11" ${g}/><ellipse cx="14" cy="14" rx="4.8" ry="11" ${g}/><path d="M3 14H25" ${g}/>`,KANAL.situs,'ikon-situs')};
+// VERSI RINGKAS (mengikuti feed @dpu_balikpapan): logo instansi kecil kiri atas, pendukung kecil kanan atas, satu baris kanal di bawah
+export const KopRingkas=(y=52,nada='navy')=>Kop(nada,{y,k:.62})+Gambar(722,y+20,88,88*687/1712,'logo/balikpapan-nyaman-putih.png')+R(822,y+21,2,34,'#FFFFFF',{o:.4})+Gambar(836,y+20,180,180*629/3035,'logo/berakhlak-putih.png');
+export const KanalBaris=(y,c='#FFFFFF')=>{const g=`fill="none" stroke="${c}" stroke-width="2.4"`,b=(x,ikon,t,n)=>V(x,y,26,26,`<g transform="scale(.93)">${ikon}</g>`,n)+Tumpuk(x+36,y-2,236,[T(t,{s:22,w:600,c,lh:1.35,f:'inter'})]);
+ return b(M,`<rect x="3" y="3" width="22" height="22" rx="6.5" ${g}/><circle cx="14" cy="14" r="5.2" ${g}/><circle cx="20" cy="8" r="1.6" fill="${c}"/>`,KANAL.instagram,'ikon-instagram')
+  +b(754,`<circle cx="14" cy="14" r="11" ${g}/><ellipse cx="14" cy="14" rx="4.8" ry="11" ${g}/><path d="M3 14H25" ${g}/>`,KANAL.situs,'ikon-situs')};
 // Baris identitas bawah: dua logo putih + kanal digital resmi. Dipakai semua format.
 // Hierarki: Pemkot + nama instansi dominan; dua logo pendukung kecil (tinggi < setengah logo Pemkot).
 export const Pendukung=(x,y)=>Gambar(x,y+12,260,260*629/3035,'logo/berakhlak-putih.png')+R(x+280,y+14,2,50,'#FFFFFF',{o:.4})+Gambar(x+302,y+14,124,124*687/1712,'logo/balikpapan-nyaman-putih.png')+Kanal(x+684,y+4);
