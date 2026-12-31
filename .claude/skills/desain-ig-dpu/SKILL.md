@@ -39,6 +39,9 @@ Semua ada di `desain-ig-dpu/`. Kerjakan hanya saat diminta; jangan riset atau me
 
 `nada`: terang, putih, navy, biru. Ilustrasi: jembatan, jalan, drainase, sda, gedung, kota, lapangan, rapat, bersih.
 
+## Caption
+Hashtag utama wajib di setiap caption, ejaan persis: `#Balikpapan #BalikpapanNyaman #WeLoveBalikpapan #PUnyaBPN`. Hashtag tema (mis. hari besar) boleh ditambahkan setelahnya.
+
 ## Live Report Harian (Story 1080 × 1920)
 Pengguna mengirim foto lapangan. Tunggu perintah.
 **Lokasi:** jangan menebak, mengarang, atau membaca lokasi dari foto/metadata. Bila pengguna memberi nama lokasi, masukkan persis: ejaan, singkatan, dan huruf besar-kecil tidak diubah. Bila tidak diberi, biarkan kolom kosong (tanpa `--lokasi`) dan kirim juga versi PPTX agar bisa diketik sendiri.
